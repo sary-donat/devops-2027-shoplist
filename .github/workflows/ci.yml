@@ -34,29 +34,29 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v6
 
-        - name: Image name and tag
+      - name: Image name and tag
         run: |
           # registry names must be lowercase
           echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
           # short commit id, like a batch number: a1b2c3d
           echo "TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
-        - name: Log in to ghcr.io
+      - name: Log in to ghcr.io
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" |
             docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
-        - name: Build
+      - name: Build
         run: |
           IMAGE="ghcr.io/$OWNER/shoplist-${{ matrix.service }}"
           docker build -t "$IMAGE:$TAG" -t "$IMAGE:latest" \
             "app/${{ matrix.service }}"
 
-        - name: Push
+      - name: Push
         run: |
           IMAGE="ghcr.io/$OWNER/shoplist-${{ matrix.service }}"
           docker push "$IMAGE:$TAG"
           docker push "$IMAGE:latest"
 
-        - name: Summary
+      - name: Summary
         run: echo "Pushed ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" >> "$GITHUB_STEP_SUMMARY"
