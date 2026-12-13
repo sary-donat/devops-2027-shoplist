@@ -1,5 +1,5 @@
 # .gitlab-ci.yml - the same pipeline, in GitLab
-stages: [test, build, deploy]
+stages: [test, build]
 
 test:
   stage: test
